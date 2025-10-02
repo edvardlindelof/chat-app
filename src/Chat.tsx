@@ -5,6 +5,7 @@ import './Chat.css';
 
 
 export default function Chat() {
+  // TODO use from-scratch component, for full control
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({api: '/api/chat'}),
   });

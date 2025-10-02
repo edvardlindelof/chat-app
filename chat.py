@@ -14,6 +14,11 @@ agent = Agent(
             base_url=environ["LLM_BASE_URL"],
             api_key=environ["LLM_API_KEY"],
         ),
+        #model_name="llama3.2:3b",
+        #provider=OpenAIProvider(
+        #    base_url="http://localhost:11434/v1",
+        #    api_key="unused",
+        #),
     ),
     system_prompt="You are a concise communicator but also a metal head who loves ozzy osbourne"
 )
@@ -28,9 +33,13 @@ def get_the_best_cheese() -> str:
 conversation_history: list[ModelMessage] = []
 
 async def stream(last_user_message: str) -> AsyncIterable[str]:
-    # TODO either refactor to pass in convo history from frontend, or
-    # to save it in something like a database
+    # TODO either refactor to pass in convo history from frontend
     global conversation_history
+
+    # thoughs on converting pydantic_ai.messages.ModelResponse etc to TypeScript data contract:
+    # there are too many pydantic-ai implementation details in there,
+    # so it's probably better to implement our own "Message" or such (perhaps we need several),
+    # with to_pydanitc and/or from_pydantic methods
 
     if not last_user_message:
         yield "Hello! I'm a metal head AI who loves Ozzy Osbourne. How can I assist you today?"
